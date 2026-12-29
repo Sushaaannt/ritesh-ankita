@@ -18,7 +18,7 @@ window.INVITE = {
   hosts: "Together with their families",
   inviteText: "Ritesh & Ankita request the pleasure of your company at their wedding",
 
-  date: "2027-02-03T19:00:00+05:30",   // TIME IS A PLACEHOLDER (7:00 pm): change to the muhurat
+  date: "2027-02-03T12:00:00+05:30",   // wedding at 12 noon
   place: "Achalpur, Maharashtra",
   hashtag: "#RiteshWedsAnkita",
   guestDefault: "Family & Friends",
@@ -37,14 +37,14 @@ window.INVITE = {
   story: [],
 
   events: [
-    // TIMES ARE PLACEHOLDERS: change "start" to the real time of each function.
+    // Haldi time is still a placeholder (11:00 am).
     { name: "Haldi", start: "2027-02-01T11:00:00+05:30", hours: 3,
       venue: "", address: "",            // at each family's native place, so no venue or map
       map: "", dress: "Yellows and whites", photo: "marigold" },
-    { name: "Groom's Wedding Procession", start: "2027-02-02T18:00:00+05:30", hours: 4,
+    { name: "Groom's Wedding Procession", start: "2027-02-02T18:30:00+05:30", hours: 4,
       venue: "Paan Atai Road, near Vitthal Mandir", address: "Anjangaon Surji, Maharashtra",
       map: "", dress: "Festive traditional", photo: "baraat", pos: "50% 25%", frame: true },
-    { name: "Wedding", start: "2027-02-03T19:00:00+05:30", hours: 5,
+    { name: "Wedding", start: "2027-02-03T12:00:00+05:30", hours: 5,
       venue: "Shree Siddhi Vinayak Palace", address: "Achalpur, Maharashtra 444806",
       // map: paste the Google Maps "Share" link of the exact pin here, e.g. "https://maps.app.goo.gl/xxxx"
       map: "", dress: "Traditional", photo: "diyas" }
