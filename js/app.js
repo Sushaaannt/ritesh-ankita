@@ -123,8 +123,8 @@ const tick = () => {
 if (film) {
   film.set({ a: 'arch', b: 'arch', reveal: 0, mixv: 0, dim: 0 });
   film.load('arch', tick); film.load('palace', tick);
-  (document.fonts ? document.fonts.load('italic 300 100px "Cormorant Garamond"') : Promise.resolve()).then(() => {
-    film.monogram(`${C.groom.first[0]}&${C.bride.first[0]}`, '"Cormorant Garamond", Georgia, serif');
+  (document.fonts ? Promise.all([document.fonts.load('italic 300 100px "Cormorant Garamond"'), document.fonts.load('italic 400 100px "Cormorant Garamond"')]) : Promise.resolve()).then(() => {
+    film.monogram(C.monogram === 'initials' ? `${C.groom.first[0]}&${C.bride.first[0]}` : innerWidth < 700 ? `${C.groom.first}\n& ${C.bride.first}` : `${C.groom.first} & ${C.bride.first}`, '"Cormorant Garamond", Georgia, serif');
     if (anim) gsap.to(film.mono.form, { value: 1, duration: 3.2, ease: 'power2.out' }); else film.mono.form.value = 1;
     tick();
   });

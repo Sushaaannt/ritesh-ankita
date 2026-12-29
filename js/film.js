@@ -144,8 +144,13 @@ window.FILM = (() => {
     function monogram(text, font) {
       const W = 900, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H;
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = `italic 300 280px ${font}`; x.fillText(text, W / 2, H / 2 + 10);
-      const d = x.getImageData(0, 0, W, H).data, pts = [], step = small ? 4 : 3;
+      const ls = String(text).split('\n');
+      x.font = `italic 300 100px ${font}`;
+      const mw = Math.max(...ls.map(l => x.measureText(l).width));
+      const fs = Math.min(280, 100 * W * .94 / mw, H * .9 / (ls.length * 1.02));
+      x.font = `italic ${fs < 200 ? 400 : 300} ${fs}px ${font}`;
+      ls.forEach((l, i) => x.fillText(l, W / 2, H / 2 + 10 + (i - (ls.length - 1) / 2) * fs * 1.02));
+      const d = x.getImageData(0, 0, W, H).data, pts = [], step = small ? 3 : 2;
       for (let yy = 0; yy < H; yy += step) for (let xx = 0; xx < W; xx += step) if (d[(yy * W + xx) * 4 + 3] > 128) pts.push(xx, yy);
       const n = pts.length / 2, g = new T.BufferGeometry(), tg = new Float32Array(n * 3), st = new Float32Array(n * 3), rr = new Float32Array(n);
       const sc = (small ? 5.4 : 7.2) / W;
