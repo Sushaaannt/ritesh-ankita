@@ -43,7 +43,7 @@ window.INVITE = {
       map: "", dress: "Yellows and whites", photo: "marigold" },
     { name: "Groom's Wedding Procession", start: "2027-02-02T18:30:00+05:30", hours: 4,
       venue: "Paan Atai Road, near Vitthal Mandir", address: "Anjangaon Surji, Maharashtra",
-      map: "", dress: "Festive traditional", photo: "baraat", pos: "50% 25%", frame: true },
+      map: "", dress: "Festive traditional", photo: "procession", pos: "50% 52%", posPhone: "50% 40%", fx: true },
     { name: "Wedding", start: "2027-02-03T12:00:00+05:30", hours: 5,
       venue: "Shree Siddhi Vinayak Palace", address: "Achalpur, Maharashtra 444806",
       // map: paste the Google Maps "Share" link of the exact pin here, e.g. "https://maps.app.goo.gl/xxxx"

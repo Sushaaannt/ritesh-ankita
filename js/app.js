@@ -53,11 +53,13 @@ const ARCH = (() => {
 ${lan(170, 120, 0)}${lan(430, 150, 1.3)}${lan(300, 60, .6)}
 </svg>`;
 })();
+// Card effects (event.fx: true): gold light sweep, twinkling sparkles, gold inner frame
+const FX = '<i class="sweep"></i><i class="gframe"></i>' + Array.from({ length: 14 }, (_, i) => `<b class="spk" style="left:${(7 + (i * 37) % 86)}%;top:${(9 + (i * 53) % 80)}%;animation-delay:${(i * .43) % 3.2}s;--s:${(.6 + (i % 4) * .25).toFixed(2)}"></b>`).join('');
 const days = [...new Set(C.events.map(e => day(e.start)))];
 $('#evlist').innerHTML = C.events.map((e, i) => {
   const l = K.links(e);
-  return `<article class="ev" style="--i:${i}">
-    <div class="ph${e.frame ? ' framed' : ''}"><img src="${esc(img(e.photo))}" alt="" loading="lazy" decoding="async"${e.pos ? ` style="object-position:${esc(e.pos)}"` : ''}>${e.frame ? ARCH : ''}</div>
+  return `<article class="ev${e.fx ? ' tall' : ''}" style="--i:${i}">
+    <div class="ph${e.frame ? ' framed' : ''}${e.fx ? ' fx' : ''}"><img src="${esc(img(e.photo))}" alt="" loading="lazy" decoding="async"${e.pos ? ` style="--pos:${esc(e.pos)};--posm:${esc(e.posPhone || e.pos)}"` : ''}>${e.frame ? ARCH : ''}${e.fx ? FX : ''}</div>
     <div class="tx">
       <p class="no">Day ${days.indexOf(day(e.start)) + 1} · ${esc(K.fmt(e.start, { weekday: 'long' }))}</p>
       <h3>${esc(e.name)}</h3>
